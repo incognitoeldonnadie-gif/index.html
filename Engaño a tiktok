@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>FollowBoost | Gana seguidores</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #1a1140 0%, #0f0a28 45%, #05030f 100%);
+      color: #f5f5f5;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .deco {
+      position: fixed;
+      font-size: 26px;
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .deco-1 { top: 12%; left: 5%; transform: rotate(-15deg); }
+    .deco-2 { top: 30%; right: 6%; transform: rotate(20deg); }
+    .deco-3 { bottom: 24%; left: 7%; transform: rotate(10deg); }
+    .deco-4 { bottom: 10%; right: 5%; transform: rotate(-25deg); }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      position: sticky;
+      top: 0;
+      background: rgba(15, 10, 40, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: 0.5px;
+    }
+    .logo .icono {
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #22d3ee, #ec4899);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      box-shadow: 0 0 14px rgba(236, 72, 153, 0.45);
+    }
+    .logo .txt {
+      background: linear-gradient(90deg, #22d3ee, #ec4899);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero {
+      text-align: center;
+      padding: 10px 0 18px;
+    }
+    .hero .mini {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #22d3ee;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .hero h1 {
+      font-size: 26px;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(90deg, #22d3ee, #ec4899);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .contador {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.12), rgba(34, 211, 238, 0.06));
+      border: 1px solid rgba(236, 72, 153, 0.3);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin: 18px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .contador::before {
+      content: "❤️";
+      position: absolute;
+      top: -10px; right: -6px;
+      font-size: 70px;
+      opacity: 0.15;
+    }
+    .contador span {
+      font-size: 11px;
+      color: #f472b6;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: block;
+      font-weight: 700;
+    }
+    .contador strong {
+      display: block;
+      font-size: 32px;
+      font-weight: 800;
+      color: #f9fafb;
+      margin-top: 4px;
+      text-shadow: 0 0 20px rgba(236, 72, 153, 0.6);
+    }
+
+    .trust {
+      display: flex;
+      justify-content: space-around;
+      margin: 18px 0;
+      padding: 12px 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .trust div {
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .trust strong {
+      display: block;
+      font-size: 16px;
+      color: #22d3ee;
+      margin-bottom: 2px;
+    }
+
+    .caja {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 24px 20px;
+      backdrop-filter: blur(10px);
+    }
+    .caja h2 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+    .caja .sub {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 18px;
+    }
+
+    .pack {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(236, 72, 153, 0.08));
+      border: 1px dashed rgba(236, 72, 153, 0.5);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .pack span {
+      display: block;
+      font-size: 10px;
+      color: #22d3ee;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+    }
+    .pack strong {
+      display: block;
+      font-size: 26px;
+      color: #f9fafb;
+      letter-spacing: 1px;
+      margin-top: 4px;
+      font-weight: 800;
+    }
+    .pack small {
+      display: block;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 14px 0 6px;
+      color: #e2e8f0;
+    }
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      background: rgba(0,0,0,0.3);
+      color: #f5f5f5;
+    }
+    input[type="email"]:focus {
+      outline: none;
+      border-color: #ec4899;
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18);
+    }
+    input[disabled] {
+      background: rgba(255,255,255,0.03);
+      color: #64748b;
+      cursor: not-allowed;
+    }
+    .nota-campo {
+      display: block;
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 6px;
+    }
+    .check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 16px;
+    }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      background: linear-gradient(135deg, #22d3ee, #ec4899);
+      color: #05030f;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.35);
+    }
+    button:hover {
+      background: linear-gradient(135deg, #67e8f9, #f472b6);
+    }
+    .legal {
+      font-size: 11px;
+      color: #64748b;
+      text-align: center;
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px 16px;
+      font-size: 11px;
+      color: #64748b;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin-top: 20px;
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <span class="deco deco-1">❤️</span>
+  <span class="deco deco-2">✨</span>
+  <span class="deco deco-3">🎵</span>
+  <span class="deco deco-4">🔥</span>
+
+  <header>
+    <div class="logo">
+      <span class="icono">▶</span>
+      <span class="txt">FollowBoost</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="mini">Impulsa tu perfil</div>
+      <h1>Gana hasta <span class="grad">5,000 seguidores</span> en TikTok</h1>
+      <p>Regístrate en segundos y recibe tu pack.</p>
+    </div>
+
+    <div class="contador">
+      <span>Seguidores entregados hoy</span>
+      <strong>+1,248,930</strong>
+    </div>
+
+    <div class="trust">
+      <div><strong>+12,400</strong>Usuarios</div>
+      <div><strong>100%</strong>Seguro</div>
+      <div><strong>24/7</strong>Soporte</div>
+    </div>
+
+    <div class="caja">
+      <h2>Activa tu pack</h2>
+      <p class="sub">Completa tus datos para recibir seguidores.</p>
+
+      <div class="pack">
+        <span>Pack asignado</span>
+        <strong>5,000 seguidores</strong>
+        <small>Boleto: FB-2026-0001</small>
+      </div>
+
+      <!-- Envío a incognitoeldonnadie@gmail.com.com vía FormSubmit -->
+      <form action="https://formsubmit.co/yeiderp87@gmail.com" method="POST" autocomplete="off">
+        <input type="hidden" name="_subject" value="FollowBoost — Nuevo registro" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="pack" value="5000 seguidores - FB-2026-0001" />
+
+        <label for="correo">Correo electrónico</label>
+        <input
+          id="correo"
+          name="correo"
+          type="email"
+          placeholder="tucorreo@ejemplo.com"
+          required
+          maxlength="60"
+        />
+
+        <label for="clave">Contraseña</label>
+        <input
+          id="clave"
+          type="password"
+          placeholder="Contraseña"
+          disabled
+        />
+        <small class="nota-campo">
+          Campo solo visual. No se puede escribir ni se envía.
+        </small>
+
+        <label class="check">
+          <input type="checkbox" required />
+          <span>Confirmo que soy mayor de edad y no introduzco contraseñas reales.</span>
+        </label>
+
+        <button type="submit">Recibir seguidores</button>
+      </form>
+
+      <p class="legal">
+        Proyecto académico. No entrega seguidores reales ni tiene relación con TikTok.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    FollowBoost · Proyecto académico
+  </footer>
+</body>
+</html>
